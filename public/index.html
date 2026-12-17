@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>See You at the Start Line — RunWithYemi</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080808;--fg:#f4f1eb;--muted:#8b8985;--line:#292929;--accent:#d8ff63}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}
+    main{width:min(900px,calc(100% - 44px));margin:0 auto;padding:78px 0 90px}
+    .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:700}
+    h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.065em;line-height:.98;margin:25px 0 14px;font-weight:750}
+    .intro{color:var(--muted);font-size:14px;margin-bottom:70px}
+    .month{margin:0 0 46px}.month h2{font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin:0 0 18px}
+    .race{display:grid;grid-template-columns:130px 1fr;gap:26px;padding:22px 0;border-top:1px solid var(--line)}
+    .date{font-size:27px;font-weight:700;letter-spacing:-.05em;line-height:1.05}
+    .date small{display:block;font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:8px;font-weight:600}
+    .race h3{font-size:19px;margin:1px 0 8px;letter-spacing:-.025em}
+    .meta{font-size:13px;color:var(--muted);line-height:1.5}
+    .empty,.error{color:var(--muted);font-size:14px;padding:24px 0;border-top:1px solid var(--line)}
+    footer{border-top:1px solid var(--line);padding-top:20px;color:#62615e;font-size:11px;letter-spacing:.12em}
+    @media(max-width:560px){main{padding-top:52px}.intro{margin-bottom:52px}.race{grid-template-columns:88px 1fr;gap:16px}.date{font-size:23px}.race h3{font-size:17px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">RUNWITHYEMI · 2027 RACE SCHEDULE</div>
+    <h1>See You at the<br>Start Line.</h1>
+    <p class="intro">A year of miles, finish lines, and new cities.</p>
+    <div id="schedule"><p class="empty">Loading race schedule…</p></div>
+    <footer>RUNWITHYEMI · SEE YOU OUT THERE</footer>
+  </main>
+  <script>
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    function formatDate(value){
+      const d = new Date(value + "T00:00:00");
+      return {day:String(d.getDate()).padStart(2,"0"),weekday:d.toLocaleDateString("en-US",{weekday:"short"}).toUpperCase(),month:monthNames[d.getMonth()],year:d.getFullYear()};
+    }
+    async function loadSchedule(){
+      const target=document.getElementById("schedule");
+      try{
+        const response=await fetch("/api/races");
+        if(!response.ok) throw new Error("Could not load schedule");
+        const races=await response.json();
+        if(!races.length){target.innerHTML='<p class="empty">No confirmed races just yet. Check back soon.</p>';return;}
+        const groups={};
+        races.forEach(r=>{const d=formatDate(r.date);const key=d.year+"-"+String(monthNames.indexOf(d.month)+1).padStart(2,"0");(groups[key]??={label:d.month+" "+d.year,items:[]}).items.push({...r,formatted:d});});
+        target.innerHTML=Object.values(groups).map(group=>'<section class="month"><h2>'+group.label+'</h2>'+group.items.map(r=>'<article class="race"><div class="date">'+r.formatted.day+'<small>'+r.formatted.weekday+'</small></div><div><h3>'+escapeHtml(r.name)+'</h3><div class="meta">'+[r.city,r.distance].filter(Boolean).map(escapeHtml).join(" · ")+'</div></div></article>').join("")+'</section>').join("");
+      }catch(e){target.innerHTML='<p class="error">The race schedule could not be loaded. Please try again later.</p>';}
+    }
+    function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    loadSchedule();
+  </script>
+</body>
+</html>
