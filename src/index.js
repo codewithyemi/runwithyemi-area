@@ -14,10 +14,18 @@ export default {
 };
 
 async function getRaces(env) {
-  if (!env.NOTION_TOKEN || !env.NOTION_DATABASE_ID) {
+  const missing = [];
+  if (!env.NOTION_TOKEN) missing.push("NOTION_TOKEN");
+  if (!env.NOTION_DATABASE_ID) missing.push("NOTION_DATABASE_ID");
+
+  if (missing.length) {
     return json({
       error: "Missing Cloudflare configuration",
-      detail: "Set NOTION_TOKEN as a secret and NOTION_DATABASE_ID as a variable."
+      missing,
+      configured: {
+        NOTION_TOKEN: Boolean(env.NOTION_TOKEN),
+        NOTION_DATABASE_ID: Boolean(env.NOTION_DATABASE_ID)
+      }
     }, 500);
   }
 
