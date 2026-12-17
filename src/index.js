@@ -92,7 +92,7 @@ async function getRaces(env) {
       };
     }).filter(r => r.name && r.date);
 
-    return json(races, 200, { "Cache-Control": "public, max-age=300" });
+    return json(races, 200, { "Cache-Control": "no-store, no-cache, must-revalidate" });
   } catch (err) {
     return json({ error: "Unexpected server error", detail: err.message }, 500);
   }
