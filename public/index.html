@@ -40,7 +40,7 @@
     async function loadSchedule(){
       const target=document.getElementById("schedule");
       try{
-        const response=await fetch("https://runwithyemi-area.runwithyemi.workers.dev/api/races");
+        const response=await fetch("https://runwithyemi-area.runwithyemi.workers.dev/api/races", { cache: "no-store" });
         if(!response.ok) throw new Error("Could not load schedule");
         const races=await response.json();
         if(!races.length){target.innerHTML='<p class="empty">No confirmed races just yet. Check back soon.</p>';return;}
