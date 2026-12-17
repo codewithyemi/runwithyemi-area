@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "runwithyemi-area",
   "main": "src/index.js",
-  "compatibility_date": "2026-12-18",
+  "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
