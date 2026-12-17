@@ -68,7 +68,7 @@ async function getRaces(env) {
         method: "POST",
         headers,
         body: JSON.stringify({
-          filter: { property: statusProp, select: { equals: "Confirmed" } },
+          filter: { property: statusProp, status: { equals: "Confirmed" } },
           sorts: [{ property: dateProp, direction: "ascending" }],
           page_size: 100
         })
