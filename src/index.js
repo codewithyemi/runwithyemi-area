@@ -113,6 +113,7 @@ function readText(prop) {
 function readSelectOrText(prop) {
   if (!prop) return "";
   if (prop.select?.name) return prop.select.name;
+  if (prop.multi_select?.length) return prop.multi_select.map(item => item.name).join(", ");
   if (prop.status?.name) return prop.status.name;
   return readText(prop);
 }
