@@ -54,7 +54,7 @@ async function getRaces(env) {
     const titleProp = env.PROP_TITLE || "Race Name";
     const dateProp = env.PROP_DATE || "Date";
     const cityProp = env.PROP_CITY || "City";
-    const startLocationProp = env.PROP_START_LOCATION || "Start Location";
+    const startLocationProp = env.PROP_START_LOCATION || "Venue";
     const distanceProp = env.PROP_DISTANCE || "Distance";
     const statusProp = env.PROP_STATUS || "Status";
     const finishTimeProp = env.PROP_FINISH_TIME || "Finish Time";
