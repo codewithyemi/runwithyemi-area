@@ -3,9 +3,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/races") {
-      if (request.method !== "GET") {
-        return json({ error: "Method not allowed" }, 405);
-      }
+      if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
       return getRaces(env);
     }
 
@@ -42,10 +40,7 @@ async function getRaces(env) {
     );
     const db = await dbRes.json();
     if (!dbRes.ok) {
-      return json({
-        error: "Notion database request failed",
-        detail: db.message || ("HTTP " + dbRes.status)
-      }, dbRes.status);
+      return json({ error: "Notion database request failed", detail: db.message || ("HTTP " + dbRes.status) }, dbRes.status);
     }
 
     const dataSourceId = db.data_sources?.[0]?.id;
@@ -59,40 +54,59 @@ async function getRaces(env) {
     const titleProp = env.PROP_TITLE || "Race Name";
     const dateProp = env.PROP_DATE || "Tahun";
     const cityProp = env.PROP_CITY || "City";
+    const startLocationProp = env.PROP_START_LOCATION || "Start Location";
     const distanceProp = env.PROP_DISTANCE || "Distance";
     const statusProp = env.PROP_STATUS || "Status";
+    const finishTimeProp = env.PROP_FINISH_TIME || "Finish Time";
+    const resultTypeProp = env.PROP_RESULT_TYPE || "Result Type";
 
-    const queryRes = await fetch(
-      "https://api.notion.com/v1/data_sources/" + dataSourceId + "/query",
-      {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          filter: { property: statusProp, status: { equals: "Confirmed" } },
-          sorts: [{ property: dateProp, direction: "ascending" }],
-          page_size: 100
-        })
-      }
-    );
-    const query = await queryRes.json();
-    if (!queryRes.ok) {
-      return json({
-        error: "Notion database query failed",
-        detail: query.message || ("HTTP " + queryRes.status)
-      }, queryRes.status);
+    async function queryRaces(filter) {
+      const response = await fetch(
+        "https://api.notion.com/v1/data_sources/" + dataSourceId + "/query",
+        {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            filter,
+            sorts: [{ property: dateProp, direction: "ascending" }],
+            page_size: 100
+          })
+        }
+      );
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || ("Notion query failed: HTTP " + response.status));
+      return data.results || [];
     }
 
-    const races = (query.results || []).map(page => {
+    function mapRace(page) {
       const p = page.properties || {};
       return {
         name: readTitle(p[titleProp]),
         date: p[dateProp]?.date?.start || "",
         city: readText(p[cityProp]),
-        distance: readSelectOrText(p[distanceProp])
+        startLocation: readText(p[startLocationProp]),
+        distance: readSelectOrText(p[distanceProp]),
+        finishTime: readText(p[finishTimeProp]),
+        resultType: readSelectOrText(p[resultTypeProp])
       };
-    }).filter(r => r.name && r.date);
+    }
 
-    return json(races, 200, { "Cache-Control": "no-store, no-cache, must-revalidate" });
+    const [upcomingPages, historyPages] = await Promise.all([
+      queryRaces({ property: statusProp, status: { equals: "Confirmed" } }),
+      queryRaces({
+        and: [
+          { property: statusProp, status: { equals: "Done" } },
+          { property: distanceProp, multi_select: { contains: "HM" } }
+        ]
+      })
+    ]);
+
+    const upcoming = upcomingPages.map(mapRace).filter(r => r.name && r.date);
+    const completedHms = historyPages.map(mapRace).filter(r => r.name && r.date);
+
+    return json({ upcoming, completedHms }, 200, {
+      "Cache-Control": "no-store, no-cache, must-revalidate"
+    });
   } catch (err) {
     return json({ error: "Unexpected server error", detail: err.message }, 500);
   }
