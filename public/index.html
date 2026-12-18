@@ -64,7 +64,7 @@
         const key=d.year+"-"+String(monthNames.indexOf(d.month)+1).padStart(2,"0");
         (groups[key]??={label:d.month+" "+d.year,items:[]}).items.push({...r,formatted:d});
       });
-      target.innerHTML=Object.values(groups).map(group=>'<div class="month"><h3>'+group.label+'</h3>'+group.items.map(r=>'<article class="race"><div class="date">'+r.formatted.day+'<small>'+r.formatted.weekday+'</small></div><div><h4>'+escapeHtml(r.name)+'</h4><div class="meta">'+[r.startLocation ? 'Venue: '+r.startLocation : '',r.distance].filter(Boolean).map(escapeHtml).join(" · ")+'</div></div></article>').join("")+'</div>').join("");
+      target.innerHTML=Object.values(groups).map(group=>'<div class="month"><h3>'+group.label+'</h3>'+group.items.map(r=>'<article class="race"><div class="date">'+r.formatted.day+'<small>'+r.formatted.weekday+'</small></div><div><h4>'+escapeHtml(r.name)+'</h4><div class="meta">'+[r.startLocation,r.distance].filter(Boolean).map(escapeHtml).join(" · ")+'</div></div></article>').join("")+'</div>').join("");
     }
 
     function renderHistory(races){
