@@ -7,9 +7,86 @@ export default {
       return getRaces(env);
     }
 
+    if (url.pathname === "/api/strava/connect") {
+      if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
+      return startStravaAuth(env, url);
+    }
+
+    if (url.pathname === "/api/strava/callback") {
+      if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
+      return finishStravaAuth(env, url);
+    }
+
     return env.ASSETS.fetch(request);
   }
 };
+
+async function startStravaAuth(env, url) {
+  if (!env.STRAVA_CLIENT_ID || !env.STRAVA_CLIENT_SECRET) {
+    return json({ error: "Missing STRAVA_CLIENT_ID or STRAVA_CLIENT_SECRET Cloudflare configuration." }, 500);
+  }
+  const callback = url.origin + "/api/strava/callback";
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const signature = await signState(timestamp, env.STRAVA_CLIENT_SECRET);
+  const state = timestamp + "." + signature;
+  const authorize = new URL("https://www.strava.com/oauth/authorize");
+  authorize.search = new URLSearchParams({
+    client_id: env.STRAVA_CLIENT_ID,
+    response_type: "code",
+    redirect_uri: callback,
+    approval_prompt: "auto",
+    scope: "activity:read",
+    state
+  }).toString();
+  return Response.redirect(authorize.toString(), 302);
+}
+
+async function finishStravaAuth(env, url) {
+  if (!env.STRAVA_CLIENT_ID || !env.STRAVA_CLIENT_SECRET) {
+    return json({ error: "Missing Strava client configuration." }, 500);
+  }
+  const error = url.searchParams.get("error");
+  if (error) return new Response("Strava authorization was not completed: " + escapeHtml(error), { status: 400, headers: { "Content-Type": "text/html; charset=utf-8" } });
+
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state") || "";
+  const [timestamp, signature] = state.split(".");
+  const age = Math.floor(Date.now() / 1000) - Number(timestamp);
+  if (!code || !timestamp || !signature || !Number.isFinite(age) || age < 0 || age > 600 ||
+      !(await verifyState(timestamp, signature, env.STRAVA_CLIENT_SECRET))) {
+    return new Response("Invalid or expired authorization request. Please start again from the RunWithYemi website.", { status: 400 });
+  }
+
+  const response = await fetch("https://www.strava.com/oauth/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      client_id: env.STRAVA_CLIENT_ID,
+      client_secret: env.STRAVA_CLIENT_SECRET,
+      code,
+      grant_type: "authorization_code"
+    })
+  });
+  const data = await response.json();
+  if (!response.ok) return json({ error: "Strava token exchange failed", detail: data.message || response.statusText }, response.status);
+
+  const page = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RunWithYemi · Strava Connected</title><style>body{margin:0;padding:40px 20px;background:#080808;color:#f4f1eb;font:15px Arial;line-height:1.6}main{max-width:640px;margin:8vh auto}h1{font-size:32px}p{color:#aaa}code,textarea{display:block;width:100%;box-sizing:border-box;background:#171717;color:#d8ff63;border:1px solid #333;padding:14px;overflow-wrap:anywhere}textarea{min-height:100px}button{margin-top:12px;padding:10px 16px;background:#d8ff63;border:0;font-weight:bold;cursor:pointer}</style></head><body><main><h1>Strava authorized!</h1><p>Copy the refresh token below and save it in Cloudflare as a Secret named <strong>STRAVA_REFRESH_TOKEN</strong>. Do not share it or publish it.</p><textarea id="token" readonly>${escapeHtml(data.refresh_token || "")}</textarea><button onclick="navigator.clipboard.writeText(document.getElementById('token').value)">COPY REFRESH TOKEN</button><p>After saving the secret, return to RunWithYemi and tell ChatGPT “done”. You can close this page after copying.</p></main></body></html>`;
+  return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
+async function signState(value, secret) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return btoa(String.fromCharCode(...new Uint8Array(signature))).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+}
+
+async function verifyState(value, signature, secret) {
+  return signature === await signState(value, secret);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
 async function getRaces(env) {
   const missing = [];
