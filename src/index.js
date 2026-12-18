@@ -23,7 +23,13 @@ export default {
 
 async function startStravaAuth(env, url) {
   if (!env.STRAVA_CLIENT_ID || !env.STRAVA_CLIENT_SECRET) {
-    return json({ error: "Missing STRAVA_CLIENT_ID or STRAVA_CLIENT_SECRET Cloudflare configuration." }, 500);
+    return json({
+      error: "Strava runtime bindings are not fully available.",
+      configured: {
+        STRAVA_CLIENT_ID: Boolean(env.STRAVA_CLIENT_ID),
+        STRAVA_CLIENT_SECRET: Boolean(env.STRAVA_CLIENT_SECRET)
+      }
+    }, 500);
   }
   const callback = url.origin + "/api/strava/callback";
   const timestamp = String(Math.floor(Date.now() / 1000));
