@@ -37,7 +37,7 @@ async function getStravaActivityPhoto(env, url) {
   }
 
   const activityId = url.searchParams.get("id");
-  if (!activityId || !/^\\d+$/.test(activityId)) {
+  if (!activityId || !/^\d+$/.test(activityId)) {
     return json({ error: "A valid activity id is required" }, 400);
   }
 
