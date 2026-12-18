@@ -77,7 +77,7 @@ async function finishStravaAuth(env, url) {
 async function signState(value, secret) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
-  return btoa(String.fromCharCode(...new Uint8Array(signature))).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+  return btoa(String.fromCharCode(...new Uint8Array(signature))).split("+").join("-").split("/").join("_").replace(/=+$/g, "");
 }
 
 async function verifyState(value, signature, secret) {
