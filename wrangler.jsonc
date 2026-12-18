@@ -5,7 +5,8 @@
   "compatibility_date": "2026-12-17",
   "keep_vars": true,
   "vars": {
-    "NOTION_DATABASE_ID": "3565b58f182943f8a2bac713e3bf5fd0"
+    "NOTION_DATABASE_ID": "3565b58f182943f8a2bac713e3bf5fd0",
+    "STRAVA_CLIENT_ID": "309099"
   },
   "assets": {
     "directory": "./public",
