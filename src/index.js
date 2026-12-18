@@ -7,6 +7,11 @@ export default {
       return getRaces(env);
     }
 
+    if (url.pathname === "/api/strava/photo") {
+      if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
+      return getStravaActivityPhoto(env, url);
+    }
+
     if (url.pathname === "/api/strava/connect") {
       if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
       return startStravaAuth(env, url);
@@ -20,6 +25,53 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
+
+
+async function getStravaActivityPhoto(env, url) {
+  const missing = [];
+  if (!env.STRAVA_CLIENT_ID) missing.push("STRAVA_CLIENT_ID");
+  if (!env.STRAVA_CLIENT_SECRET) missing.push("STRAVA_CLIENT_SECRET");
+  if (!env.STRAVA_REFRESH_TOKEN) missing.push("STRAVA_REFRESH_TOKEN");
+  if (missing.length) {
+    return json({ error: "Missing Strava runtime configuration", missing }, 500);
+  }
+
+  const activityId = url.searchParams.get("id");
+  if (!activityId || !/^\\d+$/.test(activityId)) {
+    return json({ error: "A valid activity id is required" }, 400);
+  }
+
+  try {
+    const tokenResponse = await fetch("https://www.strava.com/oauth/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        client_id: env.STRAVA_CLIENT_ID,
+        client_secret: env.STRAVA_CLIENT_SECRET,
+        refresh_token: env.STRAVA_REFRESH_TOKEN,
+        grant_type: "refresh_token"
+      })
+    });
+    const tokenData = await tokenResponse.json();
+    if (!tokenResponse.ok) {
+      return json({ error: "Could not refresh Strava access token", detail: tokenData.message || tokenResponse.statusText }, tokenResponse.status);
+    }
+
+    const activityResponse = await fetch("https://www.strava.com/api/v3/activities/" + activityId, {
+      headers: { "Authorization": "Bearer " + tokenData.access_token }
+    });
+    const activity = await activityResponse.json();
+    if (!activityResponse.ok) {
+      return json({ error: "Could not load Strava activity", detail: activity.message || activityResponse.statusText }, activityResponse.status);
+    }
+
+    const urls = activity.photos?.primary?.urls || {};
+    const photoUrl = urls["600"] || urls["100"] || Object.values(urls)[0] || null;
+    return json({ photoUrl }, 200, { "Cache-Control": "public, max-age=3600" });
+  } catch (err) {
+    return json({ error: "Unexpected Strava photo error", detail: err.message }, 500);
+  }
+}
 
 async function startStravaAuth(env, url) {
   if (!env.STRAVA_CLIENT_ID || !env.STRAVA_CLIENT_SECRET) {
