@@ -52,7 +52,7 @@ async function getRaces(env) {
     }
 
     const titleProp = env.PROP_TITLE || "Race Name";
-    const dateProp = env.PROP_DATE || "Tahun";
+    const dateProp = env.PROP_DATE || "Date";
     const cityProp = env.PROP_CITY || "City";
     const startLocationProp = env.PROP_START_LOCATION || "Start Location";
     const distanceProp = env.PROP_DISTANCE || "Distance";
