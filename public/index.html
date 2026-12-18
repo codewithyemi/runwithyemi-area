@@ -74,11 +74,11 @@
       target.innerHTML=Object.values(groups).map(group=>'<div class="month"><h3>'+group.label+'</h3>'+group.items.map(r=>'<article class="race"><div class="date">'+r.formatted.day+'<small>'+r.formatted.weekday+'</small></div><div><h4>'+escapeHtml(r.name)+'</h4><div class="meta">'+[r.startLocation,r.distance].filter(Boolean).map(escapeHtml).join(" · ")+'</div></div></article>').join("")+'</div>').join("");
     }
 
-    function openStory(){
+    function openStory(activityId,token){
       const modal=document.getElementById("story-modal");
       const mount=document.getElementById("story-embed");
       modal.classList.add("open");modal.setAttribute("aria-hidden","false");
-      mount.innerHTML='<div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="20247289109" data-style="standard" data-from-embed="false" data-token="JScZMMjZXmL1GZP5wOkE382XLhXK1aa7luCSlKlWhPE"></div>';
+      mount.innerHTML='<div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="'+activityId+'" data-style="standard" data-from-embed="false" data-token="'+token+'"></div>';
       const script=document.createElement("script");script.src="https://strava-embeds.com/embed.js";script.async=true;mount.appendChild(script);
     }
     function closeStory(){
@@ -101,8 +101,13 @@
         return '<div class="city"><h3>'+escapeHtml(city)+'</h3>'+items.map(r=>{
           const d=formatDate(r.date);
           const detail=[d.day+' '+d.month+' '+d.year,r.startLocation,r.resultType].filter(Boolean).map(escapeHtml).join(' · ');
-          const storyButton=r.name.toLowerCase().includes("pocari")?'<button class="story-link" type="button" onclick="openStory()">View Race Story ↗</button>':"";
-          const activityId=r.name.toLowerCase().includes("pocari")?"20247289109":"";
+          const raceName=r.name.toLowerCase();
+          const raceStory=raceName.includes("pocari")?{id:"20247289109",token:"JScZMMjZXmL1GZP5wOkE382XLhXK1aa7luCSlKlWhPE"}:
+            raceName.includes("telkomsel digiland")?{id:"18536327727",token:"zAqhkSRIw3cwNDZATTtweH-0gx1zKIWaj_8ceTmjgTw"}:
+            raceName.includes("le minerale")?{id:"19562666150",token:"3c1B32omdECjBWtJhpu2g27dixm7J5ke0ZuA9D_kmh8"}:
+            raceName.includes("bca citraland")?{id:"21244058074",token:"ZzaEvpLOMf3hTkHEQxdfR9T_Fc0B-eXHVJ5amGYWJwU"}:null;
+          const storyButton=raceStory?'<button class="story-link" type="button" onclick="openStory(\''+raceStory.id+'\',\''+raceStory.token+'\')">View Race Story ↗</button>':"";
+          const activityId=raceStory?raceStory.id:"";
           const photoMarkup=activityId?'<div class="race-photo" data-activity-id="'+activityId+'"></div>':"";
           return '<article class="city-race"><div class="city-race-main">'+photoMarkup+'<div class="city-race-copy"><h4>'+escapeHtml(r.name)+'</h4><div class="meta">'+detail+'</div>'+storyButton+'</div></div><div class="time">'+(r.finishTime?escapeHtml(r.finishTime):'—')+'<small>NET FINISH TIME</small></div></article>';
         }).join("")+'</div>';
