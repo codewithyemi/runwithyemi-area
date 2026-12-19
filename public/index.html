@@ -104,8 +104,8 @@
           raceName.includes("le minerale")?{id:"19562666150",token:"3c1B32omdECjBWtJhpu2g27dixm7J5ke0ZuA9D_kmh8"}:
           raceName.includes("bca citraland")?{id:"21244058074",token:"ZzaEvpLOMf3hTkHEQxdfR9T_Fc0B-eXHVJ5amGYWJwU"}:null;
         const raceStory=(r.stravaActivityId&&r.stravaEmbedToken)?{id:r.stravaActivityId,token:r.stravaEmbedToken}:legacyStory;
-        const storyButton=raceStory? "<button class=\"story-link\" type=\"button\" onclick=\"openStory('"+raceStory.id+"','"+raceStory.token+"')\">View Race Story ↗</button>":"";
-        const photoMarkup='<div class="race-photo"'+(raceStory?' data-activity-id="'+raceStory.id+'"':'')+'></div>';
+        const storyButton=raceStory? "<button class=\"story-link\" type=\"button\" onclick=\"openStory('"+escapeHtml(raceStory.id)+"','"+escapeHtml(raceStory.token)+"')\">View Race Story ↗</button>":"";
+        const photoMarkup='<div class="race-photo"'+(raceStory?' data-activity-id="'+escapeHtml(raceStory.id)+'"':'')+'></div>';
         return '<article class="hm-card">'+photoMarkup+'<h4>'+escapeHtml(r.name)+'</h4><div class="meta">'+detail+'</div><div class="hm-card-bottom"><div class="time">'+(r.finishTime?escapeHtml(r.finishTime):'—')+'<small>NET FINISH TIME</small></div></div>'+storyButton+'</article>';
       }).join("");
       target.innerHTML='<div class="stats"><div class="stat"><strong>'+races.length+'</strong><span>HM Completed</span></div><div class="stat"><strong>'+cities.length+'</strong><span>Cities Explored</span></div></div><div class="hm-grid">'+cards+'</div>';
