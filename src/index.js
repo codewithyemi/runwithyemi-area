@@ -194,6 +194,8 @@ async function getRaces(env) {
     const statusProp = env.PROP_STATUS || "Status";
     const finishTimeProp = env.PROP_FINISH_TIME || "Finish Time";
     const resultTypeProp = env.PROP_RESULT_TYPE || "Result Type";
+    const stravaActivityIdProp = env.PROP_STRAVA_ACTIVITY_ID || "Strava Activity ID";
+    const stravaEmbedTokenProp = env.PROP_STRAVA_EMBED_TOKEN || "Strava Embed Token";
 
     async function queryRaces(filter) {
       const response = await fetch(
@@ -222,7 +224,9 @@ async function getRaces(env) {
         startLocation: readText(p[startLocationProp]),
         distance: readSelectOrText(p[distanceProp]),
         finishTime: readText(p[finishTimeProp]),
-        resultType: readSelectOrText(p[resultTypeProp])
+        resultType: readSelectOrText(p[resultTypeProp]),
+        stravaActivityId: readText(p[stravaActivityIdProp]),
+        stravaEmbedToken: readText(p[stravaEmbedTokenProp])
       };
     }
 
