@@ -230,20 +230,16 @@ async function getRaces(env) {
       };
     }
 
-    const [upcomingPages, historyPages] = await Promise.all([
+    const [upcomingPages, completedPages] = await Promise.all([
       queryRaces({ property: statusProp, status: { equals: "Confirmed" } }),
-      queryRaces({
-        and: [
-          { property: statusProp, status: { equals: "Done" } },
-          { property: distanceProp, multi_select: { contains: "HM" } }
-        ]
-      })
+      queryRaces({ property: statusProp, status: { equals: "Done" } })
     ]);
 
     const upcoming = upcomingPages.map(mapRace).filter(r => r.name && r.date);
-    const completedHms = historyPages.map(mapRace).filter(r => r.name && r.date);
+    const completedRaces = completedPages.map(mapRace).filter(r => r.name && r.date);
+    const completedHms = completedRaces.filter(r => r.distance.toUpperCase().includes("HM"));
 
-    return json({ upcoming, completedHms }, 200, {
+    return json({ upcoming, completedHms, completedRaces }, 200, {
       "Cache-Control": "no-store, no-cache, must-revalidate"
     });
   } catch (err) {
