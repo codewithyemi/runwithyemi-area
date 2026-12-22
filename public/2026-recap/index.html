@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>2026 Race Wrapped · runwithyemi</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080808;--fg:#f4f1eb;--muted:#92908b;--line:#292929;--accent:#d8ff63;--panel:#121212}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}
+    main{width:min(960px,calc(100% - 44px));margin:0 auto;padding:54px 0 80px}
+    a{color:inherit}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .eyebrow,.topbar a,.month-index a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.eyebrow{color:var(--muted)}.topbar a{color:var(--accent);text-decoration:none}
+    .hero{padding:72px 0 58px}.kicker{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+    h1{font-size:clamp(58px,12vw,116px);line-height:.82;letter-spacing:-.09em;margin:22px 0 24px;font-weight:800}
+    h1 span{display:block;color:var(--accent)}.hero p{max-width:440px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .overview{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:78px}
+    .metric{padding:22px 18px 22px 0}.metric strong{display:block;font-size:clamp(27px,5vw,42px);letter-spacing:-.07em}.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:7px}
+    .section{margin:0 0 78px}.section-title{font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin:0 0 24px}
+    .distance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.distance{background:var(--panel);padding:20px}.distance strong{display:block;font-size:30px;letter-spacing:-.06em}.distance span{display:block;font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-top:6px}
+    .month-index{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 30px}.month-index a{border:1px solid var(--line);padding:8px 10px;text-decoration:none;color:var(--muted);font-size:9px}.month-index a:hover{border-color:var(--accent);color:var(--accent)}
+    .month{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:27px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+    .month-label{font-size:19px;font-weight:700;letter-spacing:-.04em}.month-label small{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;font-weight:500}
+    .race-list{display:grid;gap:0}.race{display:grid;grid-template-columns:1fr auto;gap:12px;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #1d1d1d}.race:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+    .race h3{font-size:15px;line-height:1.35;margin:0 0 6px}.race-meta{font-size:11px;line-height:1.6;color:var(--muted)}.race-time{text-align:right;white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:-.03em}.race-time small{display:block;color:var(--muted);font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin-top:5px;font-weight:500}
+    .no-race{color:#555;font-size:12px;font-style:italic;padding:2px 0}
+    .pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pb{border:1px solid var(--line);padding:22px}.pb span{display:block;color:var(--muted);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.pb strong{display:block;font-size:clamp(26px,4vw,38px);letter-spacing:-.06em;margin:13px 0 8px}.pb small{color:var(--muted);font-size:10px;line-height:1.5}
+    .highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px}.highlight{background:var(--panel);padding:22px;min-height:145px}.highlight span{font-size:9px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}.highlight strong{display:block;font-size:20px;letter-spacing:-.04em;margin-top:15px}.highlight p{font-size:11px;color:var(--muted);margin:7px 0 0}
+    .closing{padding:40px 0;border-top:1px solid var(--line);text-align:center}.closing strong{font-size:clamp(25px,5vw,44px);letter-spacing:-.06em}.closing p{font-size:12px;color:var(--muted);margin:12px 0 0}
+    footer{border-top:1px solid var(--line);padding-top:20px;color:#62615e;font-size:10px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:16px}footer a{color:var(--accent);text-decoration:none}
+    @media(max-width:650px){main{padding-top:28px}.hero{padding:58px 0 42px}.overview{grid-template-columns:repeat(2,1fr);margin-bottom:58px}.metric:nth-child(odd){border-right:1px solid var(--line)}.metric:nth-child(n+3){border-top:1px solid var(--line)}.distance-grid,.pb-grid{grid-template-columns:1fr}.distance{padding:16px}.month{grid-template-columns:90px 1fr;gap:12px}.month-label{font-size:15px}.race{grid-template-columns:1fr auto;gap:8px}.race h3{font-size:13px}.race-meta{font-size:10px}.race-time{font-size:12px}.highlights{grid-template-columns:1fr 1fr}.highlight{padding:16px;min-height:130px}.highlight strong{font-size:16px}}
+  </style>
+</head>
+<body>
+<main>
+  <nav class="topbar"><div class="eyebrow">RUNWITHYEMI · RUNNING JOURNAL</div><a href="/">← Back to home</a></nav>
+  <header class="hero">
+    <div class="kicker">YEAR IN REVIEW · 2026</div>
+    <h1>A YEAR IN<span>RACES.</span></h1>
+    <p>One year, sixteen start lines, and a whole lot of memories. Every race became part of the story.</p>
+  </header>
+
+  <section class="overview" aria-label="2026 race statistics">
+    <div class="metric"><strong>16</strong><span>Races joined</span></div>
+    <div class="metric"><strong>179.4</strong><span>Race kilometers</span></div>
+    <div class="metric"><strong>4</strong><span>Half marathons</span></div>
+    <div class="metric"><strong>9</strong><span>Active race months</span></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The distance breakdown</h2>
+    <div class="distance-grid">
+      <div class="distance"><strong>5 × 5K</strong><span>25 km total</span></div>
+      <div class="distance"><strong>7 × 10K</strong><span>70 km total</span></div>
+      <div class="distance"><strong>4 × HM</strong><span>84.4 km total</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The race log · January — December</h2>
+    <nav class="month-index" aria-label="Jump to month">
+      <a href="#jan">Jan</a><a href="#feb">Feb</a><a href="#mar">Mar</a><a href="#apr">Apr</a><a href="#may">May</a><a href="#jun">Jun</a><a href="#jul">Jul</a><a href="#aug">Aug</a><a href="#sep">Sep</a><a href="#oct">Oct</a><a href="#nov">Nov</a><a href="#dec">Dec</a>
+    </nav>
+    <div class="month" id="jan"><div class="month-label">January<small>01 · 0 races</small></div><div class="no-race">A quiet start before the first starting line.</div></div>
+    <div class="month" id="feb"><div class="month-label">February<small>02 · 1 race</small></div><div class="race-list">
+      <article class="race"><div><h3>Sincia Run 2026</h3><div class="race-meta">8 February · Surabaya · 10K · Unofficial</div></div><div class="race-time">1:20:00<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="mar"><div class="month-label">March<small>03 · 2 races</small></div><div class="race-list">
+      <article class="race"><div><h3>Petro Run 2026</h3><div class="race-meta">8 March · Surabaya · 5K · Unofficial</div></div><div class="race-time">39:27<small>Finish time</small></div></article>
+      <article class="race"><div><h3>BTN Run Virtual Race</h3><div class="race-meta">29 March · Virtual · 5K · Unofficial</div></div><div class="race-time">45:02<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="apr"><div class="month-label">April<small>04 · 0 races</small></div><div class="no-race">No race logged. The miles still count.</div></div>
+    <div class="month" id="may"><div class="month-label">May<small>05 · 2 races</small></div><div class="race-list">
+      <article class="race"><div><h3>JeTe Women Run</h3><div class="race-meta">3 May · Surabaya · 5K · Unofficial</div></div><div class="race-time">37:02<small>Finish time</small></div></article>
+      <article class="race"><div><h3>Telkomsel Digiland Run 2026</h3><div class="race-meta">17 May · Jakarta · HM · Official</div></div><div class="race-time">2:57:54<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="jun"><div class="month-label">June<small>06 · 2 races</small></div><div class="race-list">
+      <article class="race"><div><h3>The Ultimate 10K Series</h3><div class="race-meta">7 June · Surabaya · 10K · Official</div></div><div class="race-time">1:16:07<small>Finish time</small></div></article>
+      <article class="race"><div><h3>BTN Jakim 2026</h3><div class="race-meta">13 June · Jakarta · 10K · Official</div></div><div class="race-time">1:19:25<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="jul"><div class="month-label">July<small>07 · 0 races</small></div><div class="no-race">A pause between finish lines.</div></div>
+    <div class="month" id="aug"><div class="month-label">August<small>08 · 1 race</small></div><div class="race-list">
+      <article class="race"><div><h3>Le Minerale Surabaya Marathon 2026</h3><div class="race-meta">2 August · Surabaya · HM · Official</div></div><div class="race-time">2:40:33<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="sep"><div class="month-label">September<small>09 · 2 races</small></div><div class="race-list">
+      <article class="race"><div><h3>TC Run</h3><div class="race-meta">12 September · Surabaya · 5K · Unofficial</div></div><div class="race-time">34:14<small>Finish time</small></div></article>
+      <article class="race"><div><h3>Pocari Sweat Run Indonesia 2026</h3><div class="race-meta">20 September · Bandung · HM · Official</div></div><div class="race-time">2:39:24<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="oct"><div class="month-label">October<small>10 · 2 races</small></div><div class="race-list">
+      <article class="race"><div><h3>Isoplus Marathon 2026</h3><div class="race-meta">4 October · Surabaya · 10K · Official</div></div><div class="race-time">1:10:37<small>Finish time</small></div></article>
+      <article class="race"><div><h3>JRF 2026</h3><div class="race-meta">25 October · Jakarta · 10K · Official</div></div><div class="race-time">1:12:02<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="nov"><div class="month-label">November<small>11 · 2 races</small></div><div class="race-list">
+      <article class="race"><div><h3>Woman Warrior Run 2026</h3><div class="race-meta">8 November · Surabaya · 10K · Unofficial</div></div><div class="race-time">1:12:14<small>Finish time</small></div></article>
+      <article class="race"><div><h3>Decathlon Run 2026</h3><div class="race-meta">21 November · Surabaya · 5K · Unofficial</div></div><div class="race-time">33:06<small>Finish time</small></div></article>
+    </div></div>
+    <div class="month" id="dec"><div class="month-label">December<small>12 · 2 races</small></div><div class="race-list">
+      <article class="race"><div><h3>BCA Citraland Marathon 2026</h3><div class="race-meta">6 December · Surabaya · HM · Official</div></div><div class="race-time">2:52:05<small>Finish time</small></div></article>
+      <article class="race"><div><h3>The Ultimate 10K Series</h3><div class="race-meta">13 December · Semarang · 10K · Official</div></div><div class="race-time">1:09:28<small>Finish time</small></div></article>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Personal best · Fastest recorded</h2>
+    <div class="pb-grid">
+      <div class="pb"><span>5K · Fastest recorded</span><strong>33:06</strong><small>Decathlon Run 2026<br>21 November · Surabaya</small></div>
+      <div class="pb"><span>10K · Fastest recorded</span><strong>1:09:28</strong><small>The Ultimate 10K Series<br>13 December · Semarang</small></div>
+      <div class="pb"><span>Half marathon · Fastest recorded</span><strong>2:39:24</strong><small>Pocari Sweat Run Indonesia<br>20 September · Bandung</small></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The moments that made the year</h2>
+    <div class="highlights">
+      <div class="highlight"><span>Favorite race</span><strong>Pocari Sweat Run Indonesia</strong><p>Bandung · Half Marathon</p></div>
+      <div class="highlight"><span>Most memorable</span><strong>JRF 2026</strong><p>Jakarta · 10K</p></div>
+      <div class="highlight"><span>First starting line</span><strong>Sincia Run 2026</strong><p>8 February · Surabaya</p></div>
+      <div class="highlight"><span>Last finish line</span><strong>The Ultimate 10K Series</strong><p>13 December · Semarang</p></div>
+    </div>
+  </section>
+
+  <div class="closing"><strong>See you at the next start line.</strong><p>Thank you, 2026. More miles, more memories.</p></div>
+  <footer><span>© 2027 runwithyemi. All Rights Reserved.</span><a href="/">Back to runwithyemi ↗</a></footer>
+</main>
+</body>
+</html>
