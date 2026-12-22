@@ -13,13 +13,12 @@
     a{color:inherit}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
     .eyebrow,.topbar a,.month-index a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.eyebrow{color:var(--muted)}.topbar a{color:var(--accent);text-decoration:none}
     .hero{padding:72px 0 58px}.kicker{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
-    h1{font-size:clamp(58px,12vw,116px);line-height:.82;letter-spacing:-.09em;margin:22px 0 24px;font-weight:800}
+    h1{font-size:clamp(48px,10vw,96px);line-height:.82;letter-spacing:-.09em;margin:22px 0 24px;font-weight:800}
     h1 span{display:block;color:var(--accent)}.hero p{max-width:440px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
     .overview{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:78px}
-    .metric{padding:22px 18px 22px 0}.metric strong{display:block;font-size:clamp(27px,5vw,42px);letter-spacing:-.07em}.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:7px}
+    .metric{padding:22px 14px}.metric strong{display:block;font-size:clamp(27px,5vw,42px);letter-spacing:-.07em}.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:7px}
     .section{margin:0 0 78px}.section-title{font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin:0 0 24px}
-    .distance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.distance{background:var(--panel);padding:20px}.distance strong{display:block;font-size:30px;letter-spacing:-.06em}.distance span{display:block;font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-top:6px}
-    .month-index{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 30px}.month-index a{border:1px solid var(--line);padding:8px 10px;text-decoration:none;color:var(--muted);font-size:9px}.month-index a:hover{border-color:var(--accent);color:var(--accent)}
+    .distance-bar{display:flex;width:100%;height:18px;overflow:hidden;border-radius:2px;background:#222;margin:8px 0 22px}.distance-bar span{display:block;height:100%}.distance-bar .five{width:13.93%;background:#d8ff63}.distance-bar .ten{width:39.02%;background:#f2a65a}.distance-bar .hm{width:47.05%;background:#f4f1eb}.distance-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.distance-item{display:flex;align-items:flex-start;gap:9px}.distance-item i{display:block;width:9px;height:9px;flex:none;margin-top:4px;border-radius:1px}.distance-item strong{display:block;font-size:20px;letter-spacing:-.04em}.distance-item small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:4px}.distance-item .five-dot{background:#d8ff63}.distance-item .ten-dot{background:#f2a65a}.distance-item .hm-dot{background:#f4f1eb}
     .month{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:27px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
     .month-label{font-size:19px;font-weight:700;letter-spacing:-.04em}.month-label small{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;font-weight:500}
     .race-list{display:grid;gap:0}.race{display:grid;grid-template-columns:1fr auto;gap:12px;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #1d1d1d}.race:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
@@ -29,7 +28,7 @@
     .highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px}.highlight{background:var(--panel);padding:22px;min-height:145px}.highlight span{font-size:9px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}.highlight strong{display:block;font-size:20px;letter-spacing:-.04em;margin-top:15px}.highlight p{font-size:11px;color:var(--muted);margin:7px 0 0}
     .closing{padding:40px 0;border-top:1px solid var(--line);text-align:center}.closing strong{font-size:clamp(25px,5vw,44px);letter-spacing:-.06em}.closing p{font-size:12px;color:var(--muted);margin:12px 0 0}
     footer{border-top:1px solid var(--line);padding-top:20px;color:#62615e;font-size:10px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:16px}footer a{color:var(--accent);text-decoration:none}
-    @media(max-width:650px){main{padding-top:28px}.hero{padding:58px 0 42px}.overview{grid-template-columns:repeat(2,1fr);margin-bottom:58px}.metric:nth-child(odd){border-right:1px solid var(--line)}.metric:nth-child(n+3){border-top:1px solid var(--line)}.distance-grid,.pb-grid{grid-template-columns:1fr}.distance{padding:16px}.month{grid-template-columns:90px 1fr;gap:12px}.month-label{font-size:15px}.race{grid-template-columns:1fr auto;gap:8px}.race h3{font-size:13px}.race-meta{font-size:10px}.race-time{font-size:12px}.highlights{grid-template-columns:1fr 1fr}.highlight{padding:16px;min-height:130px}.highlight strong{font-size:16px}}
+    @media(max-width:650px){main{padding-top:28px}.hero{padding:58px 0 42px}.overview{grid-template-columns:repeat(2,1fr);margin-bottom:58px;padding:0 12px}.metric{padding:22px 12px}.metric:nth-child(odd){border-right:1px solid var(--line)}.metric:nth-child(n+3){border-top:1px solid var(--line)}.distance-legend{gap:8px}.distance-item{gap:6px}.distance-item strong{font-size:16px}.distance-item small{font-size:9px}.month{grid-template-columns:90px 1fr;gap:12px}.month-label{font-size:15px}.race{grid-template-columns:1fr auto;gap:8px}.race h3{font-size:13px}.race-meta{font-size:10px}.race-time{font-size:12px}.highlights{grid-template-columns:1fr 1fr}.highlight{padding:16px;min-height:130px}.highlight strong{font-size:16px}}
   </style>
 </head>
 <body>
@@ -104,9 +103,9 @@
   <section class="section">
     <h2 class="section-title">Personal best · Fastest recorded</h2>
     <div class="pb-grid">
-      <div class="pb"><span>5K · Fastest recorded</span><strong>33:06</strong><small>Decathlon Run 2026<br>21 November · Surabaya</small></div>
-      <div class="pb"><span>10K · Fastest recorded</span><strong>1:09:28</strong><small>The Ultimate 10K Series<br>13 December · Semarang</small></div>
-      <div class="pb"><span>Half marathon · Fastest recorded</span><strong>2:39:24</strong><small>Pocari Sweat Run Indonesia<br>20 September · Bandung</small></div>
+      <div class="pb"><span>5K · Fastest recorded</span><strong>33:06</strong><small data-pb-race="5K">Decathlon Run 2026<br>21 November · Surabaya</small></div>
+      <div class="pb"><span>10K · Fastest recorded</span><strong>1:09:28</strong><small data-pb-race="10K">The Ultimate 10K Series<br>13 December · Semarang</small></div>
+      <div class="pb"><span>Half marathon · Fastest recorded</span><strong>2:39:24</strong><small data-pb-race="HM">Pocari Sweat Run Indonesia<br>20 September · Bandung</small></div>
     </div>
   </section>
 
