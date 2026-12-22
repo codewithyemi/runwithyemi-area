@@ -11,7 +11,7 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}
     main{width:min(960px,calc(100% - 44px));margin:0 auto;padding:54px 0 80px}
     a{color:inherit}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-    .eyebrow,.topbar a,.month-index a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.eyebrow{color:var(--muted)}.topbar a{color:var(--accent);text-decoration:none}
+    .eyebrow,.topbar a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.eyebrow{color:var(--muted)}.topbar a{color:var(--accent);text-decoration:none}
     .hero{padding:72px 0 58px}.kicker{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
     h1{font-size:clamp(48px,10vw,96px);line-height:.82;letter-spacing:-.09em;margin:22px 0 24px;font-weight:800}
     h1 span{display:block;color:var(--accent)}.hero p{max-width:440px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
@@ -49,18 +49,16 @@
 
   <section class="section">
     <h2 class="section-title">The distance breakdown</h2>
-    <div class="distance-grid">
-      <div class="distance"><strong>5 × 5K</strong><span>25 km total</span></div>
-      <div class="distance"><strong>7 × 10K</strong><span>70 km total</span></div>
-      <div class="distance"><strong>4 × HM</strong><span>84.4 km total</span></div>
+    <div class="distance-bar" role="img" aria-label="Race distance share: 5K 25 kilometers, 10K 70 kilometers, half marathon 84.4 kilometers"><span class="five"></span><span class="ten"></span><span class="hm"></span></div>
+    <div class="distance-legend">
+      <div class="distance-item"><i class="five-dot"></i><div><strong>5 × 5K</strong><small>25 km total</small></div></div>
+      <div class="distance-item"><i class="ten-dot"></i><div><strong>7 × 10K</strong><small>70 km total</small></div></div>
+      <div class="distance-item"><i class="hm-dot"></i><div><strong>4 × HM</strong><small>84.4 km total</small></div></div>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">The race log · January — December</h2>
-    <nav class="month-index" aria-label="Jump to month">
-      <a href="#jan">Jan</a><a href="#feb">Feb</a><a href="#mar">Mar</a><a href="#apr">Apr</a><a href="#may">May</a><a href="#jun">Jun</a><a href="#jul">Jul</a><a href="#aug">Aug</a><a href="#sep">Sep</a><a href="#oct">Oct</a><a href="#nov">Nov</a><a href="#dec">Dec</a>
-    </nav>
     <div class="month" id="jan"><div class="month-label">January<small>01 · 0 races</small></div><div class="no-race">A quiet start before the first starting line.</div></div>
     <div class="month" id="feb"><div class="month-label">February<small>02 · 1 race</small></div><div class="race-list">
       <article class="race"><div><h3>Sincia Run 2026</h3><div class="race-meta">8 February · Surabaya · 10K · Unofficial</div></div><div class="race-time">1:20:00<small>Finish time</small></div></article>
@@ -122,5 +120,31 @@
   <div class="closing"><strong>See you at the next start line.</strong><p>Thank you, 2026. More miles, more memories.</p></div>
   <footer><span>© 2027 runwithyemi. All Rights Reserved.</span><a href="/">Back to runwithyemi ↗</a></footer>
 </main>
+<script>
+  function parseFinishTime(value){
+    const parts=String(value||"").split(":").map(Number);
+    return parts.reduce((total,part)=>total*60+part,0);
+  }
+  async function updatePbRaceNames(){
+    try{
+      const response=await fetch("/api/races",{cache:"no-store"});
+      if(!response.ok)return;
+      const data=await response.json();
+      const races=data.completedRaces||[];
+      ["5K","10K","HM"].forEach(distance=>{
+        const candidates=races.filter(r=>(r.distance||"").toUpperCase().includes(distance)&&r.finishTime);
+        candidates.sort((a,b)=>parseFinishTime(a.finishTime)-parseFinishTime(b.finishTime));
+        const best=candidates[0];
+        const target=document.querySelector('[data-pb-race="'+distance+'"]');
+        if(best&&target){
+          const date=new Date(best.date+"T00:00:00");
+          const formatted=date.toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+          target.textContent=best.name+" · "+formatted+(best.city?" · "+best.city:"");
+        }
+      });
+    }catch(error){}
+  }
+  updatePbRaceNames();
+</script>
 </body>
 </html>
