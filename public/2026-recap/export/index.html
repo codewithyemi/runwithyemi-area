@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>IG Export · 2026 Race Wrapped</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--fg:#f4f1eb;--muted:#a39f96;--line:#303030;--accent:#d8ff63;--panel:#121212}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}main{width:min(1100px,calc(100% - 40px));margin:auto;padding:38px 0 64px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.topbar{display:flex;gap:16px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.brand{color:var(--muted)}header{padding:54px 0 30px}h1{font-size:clamp(40px,7vw,78px);letter-spacing:-.075em;line-height:.95;margin:12px 0 18px}h1 span{color:var(--accent)}header p{color:var(--muted);max-width:570px;line-height:1.6;font-size:14px;margin:0}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}.editor{border:1px solid var(--line);background:var(--panel);margin-bottom:30px;padding:18px 22px}.editor summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--fg)}.editor p{color:var(--muted);font-size:13px;line-height:1.5}.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.photo-field{min-width:0}.photo-field label{font-size:12px;font-weight:700;display:block;margin:0 0 8px}.photo-field input{display:block;width:100%;font:11px Arial;color:var(--muted);border:1px solid var(--line);padding:8px}.photo-field input::file-selector-button{border:0;border-radius:0;background:#2a2a2a;color:var(--fg);font-weight:700;padding:7px;margin-right:9px;cursor:pointer}.photo-field button{margin-top:7px;background:none;color:var(--muted);border:none;padding:4px 0;font-size:11px;cursor:pointer;text-decoration:underline}.gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.gallery-head h2{font-size:18px;margin:0;letter-spacing:-.03em}.gallery-head span{font-size:11px;color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}.slide{min-width:0}.slide canvas{width:100%;height:auto;display:block;background:#111;aspect-ratio:4/5;border:1px solid #262626}.slide-meta{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0 0}.slide-meta strong{font-size:12px;line-height:1.3;letter-spacing:-.01em}.slide-meta button{flex:none;cursor:pointer;color:#080808;background:var(--accent);border:none;padding:10px 12px;font-size:11px;font-weight:700}.slide-meta button:hover{background:#f4f1eb}button:disabled{opacity:.5;cursor:wait}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}#status{min-height:20px;font-size:12px;color:var(--muted);margin:14px 0 0}footer{border-top:1px solid var(--line);padding:20px 0 0;margin-top:44px;color:var(--muted);font-size:11px} @media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:470px){main{width:calc(100% - 36px);padding-top:24px}.topbar{font-size:9px;letter-spacing:.08em}.gallery{grid-template-columns:1fr;gap:26px}.editor{padding:16px}header{padding:42px 0 28px}.gallery-head span{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<nav class="topbar"><span class="brand">runwithyemi · running journal</span><a href="/2026-recap/">← Back to 2026 recap</a></nav>
+<header><div class="eyebrow">2026 Race Wrapped</div><h1>Ready for <span>the feed.</span></h1><p>Seven coordinated carousel slides, designed for Instagram in 4:5 format. Add your own race photos if you like, then download the full-resolution PNGs in order.</p></header>
+<details class="editor"><summary>Personalize with race photos (optional)</summary><p>Choose photos from your device for the cover and race highlights. Photos are processed locally in your browser and are not uploaded to the website. Reopening this page resets the photos.</p><div class="photo-grid" id="photo-fields"></div><p id="photo-status" role="status" aria-live="polite"></p></details>
+<div class="gallery-head"><h2>Carousel preview</h2><span>7 slides · 1080 × 1350 px</span></div>
+<div class="gallery" id="gallery"></div><p id="status" role="status" aria-live="polite"></p>
+<footer>Data: 2026 race recap · race distance only, not annual training mileage.</footer>
+<noscript>JavaScript is required to generate and download the carousel.</noscript>
+</main>
+<script>
+"use strict";
+const SOURCE = [{"name":"Sincia Run 2026","date":"8 February","city":"Surabaya","distance":"10K","status":"Unofficial","time":"1:20:00"},{"name":"Petro Run 2026","date":"8 March","city":"Surabaya","distance":"5K","status":"Unofficial","time":"39:27"},{"name":"BTN Run Virtual Race","date":"29 March","city":"Virtual","distance":"5K","status":"Unofficial","time":"45:02"},{"name":"JeTe Women Run","date":"3 May","city":"Surabaya","distance":"5K","status":"Unofficial","time":"37:02"},{"name":"Telkomsel Digiland Run 2026","date":"17 May","city":"Jakarta","distance":"HM","status":"Official","time":"2:57:54"},{"name":"The Ultimate 10K Series","date":"7 June","city":"Surabaya","distance":"10K","status":"Official","time":"1:16:07"},{"name":"BTN Jakim 2026","date":"13 June","city":"Jakarta","distance":"10K","status":"Official","time":"1:19:25"},{"name":"Le Minerale Surabaya Marathon 2026","date":"2 August","city":"Surabaya","distance":"HM","status":"Official","time":"2:40:33"},{"name":"TC Run","date":"12 September","city":"Surabaya","distance":"5K","status":"Unofficial","time":"34:14"},{"name":"Pocari Sweat Run Indonesia 2026","date":"20 September","city":"Bandung","distance":"HM","status":"Official","time":"2:39:24"},{"name":"Isoplus Marathon 2026","date":"4 October","city":"Surabaya","distance":"10K","status":"Official","time":"1:10:37"},{"name":"JRF 2026","date":"25 October","city":"Jakarta","distance":"10K","status":"Official","time":"1:12:02"},{"name":"Woman Warrior Run 2026","date":"8 November","city":"Surabaya","distance":"10K","status":"Unofficial","time":"1:12:14"},{"name":"Decathlon Run 2026","date":"21 November","city":"Surabaya","distance":"5K","status":"Unofficial","time":"33:06"},{"name":"BCA Citraland Marathon 2026","date":"6 December","city":"Surabaya","distance":"HM","status":"Official","time":"2:52:05"},{"name":"The Ultimate 10K Series","date":"13 December","city":"Semarang","distance":"10K","status":"Official","time":"1:09:28"}];
+const W=1080,H=1350,M=84,R=W-M;
+const C={bg:"#080808",fg:"#f4f1eb",muted:"#a39f96",line:"#303030",lime:"#d8ff63",orange:"#f2a65a",panel:"#171717"};
+const photoSlots=[["cover","Cover"],["favorite","Favorite race"],["memorable","Most memorable"],["first","First race"],["last","Last race"]];
+const slideNames=["The cover","The numbers","Distance breakdown","Race cities","Fastest recorded","Year highlights","See you in 2027"];
+let races=SOURCE, photos={}, canvases=[];
+const status=document.getElementById("status"), photoStatus=document.getElementById("photo-status");
+const formatKm=n=>Number(n.toFixed(1)).toString();
+const seconds=t=>t.split(":").reduce((a,b)=>a*60+Number(b),0);
+function stats(){
+ const groups=[{d:"5K",km:5,color:C.lime},{d:"10K",km:10,color:C.orange},{d:"HM",km:21.1,color:C.fg}].map(g=>({...g,count:races.filter(r=>r.distance===g.d).length}));
+ groups.forEach(g=>g.total=g.km*g.count);
+ const total=groups.reduce((s,g)=>s+g.total,0);
+ const cities=Object.entries(races.reduce((a,r)=>{if(r.city!=="Virtual")a[r.city]=(a[r.city]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const best=groups.map(g=>({distance:g.d,race:races.filter(r=>r.distance===g.d).sort((a,b)=>seconds(a.time)-seconds(b.time))[0]}));
+ return {groups,total,cities,best,virtual:races.filter(r=>r.city==="Virtual").length,months:new Set(races.map(r=>r.date.split(" ").slice(1).join(" "))).size};
+}
+function text(ctx,s,x,y,size=32,color=C.fg,weight=400,align="left",maxWidth){
+ ctx.save();ctx.font=weight+" "+size+"px Arial, Helvetica, sans-serif";ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="alphabetic";
+ if(maxWidth&&ctx.measureText(s).width>maxWidth){const newSize=Math.floor(size*maxWidth/ctx.measureText(s).width);ctx.font=weight+" "+newSize+"px Arial, Helvetica, sans-serif";}
+ ctx.fillText(s,x,y);ctx.restore();
+}
+function wrap(ctx,s,x,y,width,size=36,lineHeight=42,color=C.fg,weight=700,maxLines=3){
+ ctx.save();ctx.font=weight+" "+size+"px Arial, Helvetica, sans-serif";
+ const lines=[];let line="";for(const word of s.split(" ")){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>width){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);ctx.restore();
+ if(lines.length>maxLines&&size>18)return wrap(ctx,s,x,y,width,size-2,lineHeight-2,color,weight,maxLines);
+ lines.forEach((l,i)=>text(ctx,l,x,y+i*lineHeight,size,color,weight,"left",width));return y+(lines.length-1)*lineHeight;
+}
+function rect(ctx,x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);}
+function line(ctx,x1,y1,x2,y2,color=C.line,width=2){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function photo(ctx,key,x,y,w,h){const img=photos[key];if(!img)return false;const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);const sw=w/scale,sh=h/scale;ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,w,h);return true;}
+function base(ctx,color=C.bg){rect(ctx,0,0,W,H,color);}
+function header(ctx,chapter,dark=false){const fg=dark?C.bg:C.muted; text(ctx,"RUNWITHYEMI",M,86,25,dark?C.bg:C.fg,800);text(ctx,"2026 RACE WRAPPED",R,86,20,fg,700,"right");line(ctx,M,112,R,112,dark?"#839c3b":C.line,2);text(ctx,chapter,M,177,23,dark?C.bg:C.lime,700);}
+function footer(ctx,number,dark=false){const fg=dark?C.bg:C.muted;line(ctx,M,1242,R,1242,dark?"#839c3b":C.line,2);text(ctx,"runwithyemi",M,1290,22,fg,700);text(ctx,String(number).padStart(2,"0")+" / 07",R,1290,22,fg,700,"right");}
+function speedLines(ctx,x,y,w,h,color){
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();for(let i=-5;i<20;i++)line(ctx,x+i*104,y+h,x+i*104+390,y,color,2);ctx.restore();
+}
+function drawCover(ctx){
+ base(ctx);
+ if(photo(ctx,"cover",0,0,W,H)){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(0,0,0,.86)");g.addColorStop(.2,"rgba(0,0,0,.15)");g.addColorStop(.44,"rgba(0,0,0,.14)");g.addColorStop(.68,"rgba(0,0,0,.88)");g.addColorStop(1,"rgba(0,0,0,.96)");rect(ctx,0,0,W,H,g);header(ctx,"YEAR IN REVIEW");text(ctx,"2026",M,755,136,C.lime,900);}
+ else{header(ctx,"YEAR IN REVIEW");rect(ctx,M,230,R-M,545,C.lime);speedLines(ctx,M,230,R-M,545,"rgba(8,8,8,.12)");text(ctx,"2026",M+24,555,296,C.bg,900,"left",R-M-48);line(ctx,M+30,590,R-30,590,"#839c3b",2);text(ctx,"THE RACE EDITION",M+30,715,30,C.bg,700);}
+ text(ctx,"A YEAR IN",M,917,144,C.fg,900,"left",R-M);text(ctx,"RACES.",M,1067,163,C.lime,900,"left",R-M);text(ctx,"Every race became part of the story.",M,1180,32,C.muted,400,"left",R-M);footer(ctx,1);
+}
+function drawNumbers(ctx,s){
+ base(ctx,C.lime);header(ctx,"THE YEAR IN NUMBERS",true);
+ text(ctx,String(races.length),M,518,350,C.bg,900);text(ctx,"RACES JOINED",M,579,44,C.bg,800);line(ctx,M,625,R,625,"#839c3b",2);
+ text(ctx,formatKm(s.total),M,836,205,C.bg,900,"left",R-M-110);text(ctx,"KM",R,836,65,C.bg,800,"right");text(ctx,"RACE DISTANCE",M,897,32,C.bg,700);line(ctx,M,936,R,936,"#839c3b",2);
+ const center=540;line(ctx,center,963,center,1194,"#839c3b",2);
+ text(ctx,String(s.groups[2].count),M,1110,133,C.bg,900);text(ctx,"HALF MARATHONS",M,1160,26,C.bg,700,"left",center-M-18);
+ text(ctx,String(s.months),center+34,1110,133,C.bg,900);text(ctx,"ACTIVE RACE MONTHS",center+34,1160,26,C.bg,700,"left",R-center-34);footer(ctx,2,true);
+}
+function drawDistance(ctx,s){
+ base(ctx);header(ctx,"THE DISTANCE BREAKDOWN");text(ctx,"Every",M,322,112,C.fg,900);text(ctx,"kilometer.",M,438,112,C.fg,900,"left",R-M);
+ let start=M;const barY=493,barH=78;for(const g of s.groups){const width=(R-M)*(g.total/s.total);rect(ctx,start,barY,width,barH,g.color);start+=width;}
+ s.groups.forEach((g,i)=>{const y=687+i*152;rect(ctx,M,y-60,16,81,g.color);text(ctx,g.count+" × "+g.d,M+38,y,70,C.fg,800);text(ctx,formatKm(g.total)+" km",R,y,55,g.color,800,"right");text(ctx,(g.total/s.total*100).toFixed(1)+"% of race distance",M+38,y+40,26,C.muted);line(ctx,M,y+64,R,y+64);});
+ text(ctx,"TOTAL",M,1190,26,C.muted,700);text(ctx,formatKm(s.total)+" km",R,1190,42,C.lime,800,"right");footer(ctx,3);
+}
+function drawCities(ctx,s){
+ base(ctx);header(ctx,"THE RACE CITIES");text(ctx,String(s.cities.length)+" CITIES.",M,340,155,C.lime,900,"left",R-M);text(ctx,"One running year.",M,414,53,C.fg,700,"left",R-M);
+ const max=Math.max(1,...s.cities.map(c=>c[1]));const step=Math.min(145,580/Math.max(1,s.cities.length));
+ s.cities.forEach(([city,count],i)=>{const y=506+i*step;text(ctx,city,M,y+22,47,C.fg,700,"left",R-M-115);text(ctx,String(count),R,y+22,48,C.fg,800,"right");rect(ctx,M,y+42,R-M,15,C.panel);rect(ctx,M,y+42,(R-M)*count/max,15,i===0?C.lime:C.fg);});
+ line(ctx,M,1125,R,1125);text(ctx,"+ "+s.virtual+" virtual race"+(s.virtual===1?"":"s"),M,1190,40,C.orange,700);footer(ctx,4);
+}
+function drawBests(ctx,s){
+ base(ctx);header(ctx,"FASTEST RECORDED");text(ctx,"Against",M,318,110,C.fg,900);text(ctx,"the clock.",M,432,110,C.lime,900);
+ s.best.forEach(({distance,race},i)=>{if(!race)return;const top=484+i*239;line(ctx,M,top,R,top);text(ctx,distance==="HM"?"HALF MARATHON":distance,M,top+46,26,C.muted,700);text(ctx,race.time,M,top+139,94,C.fg,900,"left",R-M);const name=race.name;text(ctx,name,M,top+183,34,C.fg,700,"left",R-M);text(ctx,race.date+" · "+race.city,R,top+216,25,C.muted,400,"right",R-M);});
+ footer(ctx,5);
+}
+function highlights(){
+ const fav=races.find(r=>/pocari sweat/i.test(r.name));
+ const mem=races.find(r=>/\bJRF\b/i.test(r.name));
+ return [["favorite","FAVORITE RACE",fav],["memorable","MOST MEMORABLE",mem],["first","FIRST STARTING LINE",races[0]],["last","LAST FINISH LINE",races[races.length-1]]];
+}
+function drawHighlights(ctx){
+ base(ctx);header(ctx,"THE YEAR HIGHLIGHTS");text(ctx,"The moments",M,300,89,C.fg,900,"left",R-M);text(ctx,"that stayed.",M,393,98,C.lime,900,"left",R-M);
+ const gap=20,cw=(R-M-gap)/2,ch=369;
+ highlights().forEach(([key,label,race],i)=>{const x=M+(i%2)*(cw+gap),y=430+Math.floor(i/2)*(ch+gap);rect(ctx,x,y,cw,ch,C.panel);const has=photo(ctx,key,x,y,cw,153);
+ if(has){rect(ctx,x,y,cw,153,"rgba(0,0,0,.18)");}else{rect(ctx,x,y,cw,153,i===0?C.lime:i===1?C.orange:"#282828");speedLines(ctx,x,y,cw,153,"rgba(8,8,8,.16)");text(ctx,[race?.distance||"HM",race?.distance||"10K","01",String(races.length)][i],x+22,y+117,110,i<2?C.bg:C.fg,800);}
+ text(ctx,label,x+20,y+191,20,C.muted,700,"left",cw-40);
+ if(race){wrap(ctx,race.name,x+20,y+241,cw-40,36,36,C.fg,800,3);text(ctx,race.date+" · "+race.city,x+20,y+348,22,C.muted,400,"left",cw-40);}
+ });footer(ctx,6);
+}
+function drawClosing(ctx){
+ base(ctx,C.lime);header(ctx,"UNTIL THE NEXT START LINE",true);
+ const lines=["MORE","MILES.","MORE","CITIES."];lines.forEach((s,i)=>text(ctx,s,M,359+i*172,164,C.bg,900,"left",R-M));
+ line(ctx,M,934,R,934,"#839c3b",2);text(ctx,"See you in 2027.",M,1037,61,C.bg,800,"left",R-M);text(ctx,"Full race recap · link in bio",M,1124,30,C.bg,700,"left",R-M);text(ctx,"runwithyemi.narrates.workers.dev",M,1174,29,C.bg,400,"left",R-M);footer(ctx,7,true);
+}
+function render(){const s=stats();[drawCover,drawNumbers,drawDistance,drawCities,drawBests,drawHighlights,drawClosing].forEach((draw,i)=>draw(canvases[i].getContext("2d"),s));}
+function init(){
+ const gallery=document.getElementById("gallery");
+ slideNames.forEach((name,i)=>{const card=document.createElement("article");card.className="slide";const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;canvas.setAttribute("role","img");canvas.setAttribute("aria-label","Slide "+(i+1)+": "+name);canvases.push(canvas);
+ const meta=document.createElement("div");meta.className="slide-meta";const title=document.createElement("strong");title.textContent=String(i+1).padStart(2,"0")+" · "+name;
+ const button=document.createElement("button");button.type="button";button.textContent="Download PNG";button.setAttribute("aria-label","Download slide "+(i+1)+": "+name);button.addEventListener("click",()=>download(canvas,button,i));
+ meta.append(title,button);card.append(canvas,meta);gallery.append(card);});
+ const fields=document.getElementById("photo-fields");
+ photoSlots.forEach(([key,label])=>{const field=document.createElement("div");field.className="photo-field";const l=document.createElement("label");l.htmlFor="photo-"+key;l.textContent=label;
+ const input=document.createElement("input");input.id="photo-"+key;input.type="file";input.accept="image/*";
+ const clear=document.createElement("button");clear.type="button";clear.textContent="Remove photo";clear.hidden=true;let revision=0;
+ input.addEventListener("change",()=>{const file=input.files[0];if(!file)return;const current=++revision;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);if(current!==revision)return;photos[key]=img;clear.hidden=false;photoStatus.textContent=label+" photo added.";render();};img.onerror=()=>{URL.revokeObjectURL(url);if(current!==revision)return;input.value="";photoStatus.textContent="Couldn't open that image. Try a JPG or PNG.";};img.src=url;});
+ clear.addEventListener("click",()=>{revision++;delete photos[key];input.value="";clear.hidden=true;photoStatus.textContent=label+" photo removed.";render();});field.append(l,input,clear);fields.append(field);});
+ render();refreshData();
+}
+function download(canvas,button,i){button.disabled=true;status.textContent="Preparing slide "+(i+1)+"…";canvas.toBlob(blob=>{button.disabled=false;if(!blob){status.textContent="Couldn't generate PNG. Please try again.";return;}const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="runwithyemi-2026-"+String(i+1).padStart(2,"0")+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent="Slide "+(i+1)+" PNG is ready.";}, "image/png");}
+async function refreshData(){try{const res=await fetch("/2026-recap/",{cache:"no-store"});if(!res.ok)return;const doc=new DOMParser().parseFromString(await res.text(),"text/html");const updated=[...doc.querySelectorAll(".race")].map(el=>{const [date,city,distance,status]=el.querySelector(".race-meta").textContent.trim().split(" · ");return {name:el.querySelector("h3").textContent.trim(),date,city,distance,status,time:el.querySelector(".race-time").firstChild.textContent.trim()};});
+ if(updated.length&&updated.every(r=>r.name&&r.date&&r.city&&["5K","10K","HM"].includes(r.distance)&&/^\d+(?::[0-5]\d){1,2}$/.test(r.time))){races=updated;render();}
+ }catch(e){/* Offline fallback uses the race recap snapshot. */}}
+init();
+</script>
+</body>
+</html>
