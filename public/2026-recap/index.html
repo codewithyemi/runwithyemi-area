@@ -118,9 +118,10 @@
   </section>
 
   <div class="closing"><strong>See you at the next start line.</strong><p>Thank you, 2026. More miles, more memories.</p></div>
-  <footer><span>© 2027 runwithyemi. All Rights Reserved.</span><a href="/">Back to runwithyemi ↗</a></footer>
+  <footer><span>© <span id="copyright-year"></span> runwithyemi. All Rights Reserved.</span><a href="/">Back to runwithyemi ↗</a></footer>
 </main>
 <script>
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
   function parseFinishTime(value){
     const parts=String(value||"").split(":").map(Number);
     return parts.reduce((total,part)=>total*60+part,0);
